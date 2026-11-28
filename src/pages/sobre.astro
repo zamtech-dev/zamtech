@@ -6,7 +6,7 @@ import "../styles/global.css";
 <Layout title="Sobre a Zamtech - Conectando você ao futuro">
     <div class="sobre-page">
         
-        <section class="section section-blue hero-section">
+        <section class="section hero-fotografico hero-section">
             <div class="container feature-grid">
                 <div class="feature-content">
                     <span class="badge-tag">Quem Somos</span>
@@ -211,6 +211,11 @@ import "../styles/global.css";
 </Layout>
 
 <style>
+    .hero-section {
+        --foto-hero: url("/assets/img/backgrounds/background-planos-empresariais-2.jpg");
+        padding-block: clamp(4rem, 9vw, 8rem);
+    }
+
     
     .sobre-page {
         overflow-x: hidden;
@@ -314,9 +319,10 @@ import "../styles/global.css";
 
     
     .feature-image img {
-        width: 70%;
-        height: auto;
-        object-fit: cover;
+        width: 100%;
+        height: clamp(16rem, 34vw, 29rem);
+        object-fit: contain;
+        margin-inline: auto;
     }
 
     

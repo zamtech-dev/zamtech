@@ -11,8 +11,10 @@ const adicionaisPadraoResidencial = [
 ---
 
 <Layout title="Planos de Internet - Zamtech Fibra Óptica">
+    <header class="hero-fotografico planos-abertura section">
+        <h1 class="container">Planos de internet Zamtech</h1>
+    </header>
     <main class="container section">
-        <h1>Planos de internet Zamtech</h1>
         
         
         <section>
@@ -284,9 +286,10 @@ const adicionaisPadraoResidencial = [
 </Layout>
 
 <style>
+    .planos-abertura { --foto-hero: url("/assets/img/backgrounds/wallpaper-planos-residenciais.webp"); text-align: center; }
     .plans-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
         gap: var(--space-32);
         margin-top: var(--space-32);
     }

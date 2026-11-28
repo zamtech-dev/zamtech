@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import ChamadaAda from "../components/ChamadaAda.astro";
 import CardPlano from "../components/CardPlano.astro";
 import "../styles/global.css";
 
@@ -369,22 +370,11 @@ const adicionaisEmpresarialPadrao = [
         </div>
     </section>
 
-    <section class="section section-cta-b2b">
-        <div class="container cta-b2b-box">
-            <h2>Precisa de um projeto personalizado para sua empresa?</h2>
-            <p>
-                Nossos consultores corporativos analisam o tamanho da sua equipe e montam um plano sob medida com internet, PABX, telefonia e câmeras inteligentes.
-            </p>
-            <div class="cta-actions">
-                <a href="/contato" class="btn btn-yellow">
-                    Falar com Consultor Corporativo
-                </a>
-                <a href="https://api.whatsapp.com/send?phone=5527995057736" class="btn btn-outlined" target="_blank" rel="noopener">
-                    Atendimento via WhatsApp
-                </a>
-            </div>
-        </div>
-    </section>
+    <ChamadaAda titulo="Precisa de um projeto personalizado para sua empresa?" empresarial>
+        <Fragment slot="descricao">Nossos consultores corporativos analisam o tamanho da sua equipe e montam um plano sob medida com internet, PABX, telefonia e câmeras inteligentes.</Fragment>
+        <a href="/contato" class="btn btn-yellow">Falar com Consultor Corporativo</a>
+        <a href="https://api.whatsapp.com/send?phone=5527995057736" class="btn btn-outlined" target="_blank" rel="noopener">Atendimento via WhatsApp</a>
+    </ChamadaAda>
 </Layout>
 
 <script>
@@ -547,6 +537,11 @@ const adicionaisEmpresarialPadrao = [
         background: transparent;
     }
 
+    @media (max-width: 620px) {
+        .switch-container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: var(--radius-lg); }
+        .switch-btn { flex-direction: column; align-items: center; justify-content: center; padding: .65rem .5rem; border-radius: var(--radius-md); }
+    }
+
     .switch-btn.active {
         background: var(--gradient-brand);
         color: var(--color-white);
@@ -564,7 +559,7 @@ const adicionaisEmpresarialPadrao = [
 
     .plans-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
         gap: var(--space-32);
     }
 
@@ -630,6 +625,24 @@ const adicionaisEmpresarialPadrao = [
         border-bottom: none;
     }
 
+    @media (max-width: 640px) {
+        .b2b-services-table thead {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+        }
+        .b2b-services-table tbody tr {
+            display: grid;
+            gap: .4rem;
+            padding: 1rem;
+            border-bottom: 1px solid var(--color-border);
+        }
+        .b2b-services-table tbody tr:last-child { border-bottom: 0; }
+        .b2b-services-table tbody td { padding: 0; border: 0; }
+    }
+
     .price-highlight {
         font-weight: 700;
         color: var(--color-primary);
@@ -671,7 +684,7 @@ const adicionaisEmpresarialPadrao = [
 
     .b2b-features-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
         gap: var(--space-32);
     }
 
@@ -722,35 +735,4 @@ const adicionaisEmpresarialPadrao = [
         line-height: 1.6;
     }
 
-    .section-cta-b2b {
-        background-color: var(--color-dark-blue);
-        color: var(--color-white);
-        text-align: center;
-    }
-
-    .cta-b2b-box {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: var(--space-20);
-        max-width: 760px;
-    }
-
-    .cta-b2b-box h2 {
-        font-size: var(--fs-h2);
-    }
-
-    .cta-b2b-box p {
-        color: var(--color-gray-low);
-        font-size: var(--fs-body);
-        line-height: 1.6;
-    }
-
-    .cta-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--space-16);
-        justify-content: center;
-        margin-top: var(--space-8);
-    }
 </style>

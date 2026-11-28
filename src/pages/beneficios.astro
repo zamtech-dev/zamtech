@@ -5,7 +5,7 @@ import "../styles/global.css";
 
 <Layout title="Benefícios e Vantagens - Zamtech Fibra Óptica">
     <main class="beneficios-page">
-        <section class="hero-section">
+        <section class="hero-section hero-fotografico">
             <div class="container hero-content">
                 <span class="badge-tag">
                     <img src="/assets/icons/others-icons/star-white.svg" alt="Estrela" width="16" height="16" />
@@ -136,7 +136,7 @@ import "../styles/global.css";
     }
 
     .hero-section {
-        background: linear-gradient(135deg, var(--color-dark-blue) 0%, var(--color-primary) 100%);
+        --foto-hero: url("/assets/img/aproxime-se-da-crianca-passando-tempo-com-os-pais_23-2149241082.jpg");
         color: var(--color-white);
         padding: 80px 0 100px;
         text-align: center;
@@ -232,7 +232,7 @@ import "../styles/global.css";
     
     .benefits-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
         gap: 30px;
     }
 
@@ -336,9 +336,10 @@ import "../styles/global.css";
     .feature-image img {
         width: 100%;
         max-width: 500px;
-        height: auto;
+        height: clamp(16rem, 34vw, 29rem);
         border-radius: 16px;
-        object-fit: cover;
+        object-fit: contain;
+        margin-inline: auto;
     }
 
     .cta-section {

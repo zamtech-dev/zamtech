@@ -4,7 +4,7 @@ import "../styles/global.css";
 ---
 
 <Layout title="Ajuda e Suporte - Zamtech Fibra Óptica">
-    <section class="hero-ajuda">
+    <section class="hero-ajuda hero-fotografico">
         <div class="hero-overlay"></div>
         <div class="container hero-content">
             <span class="badge-hero">
@@ -113,7 +113,7 @@ import "../styles/global.css";
     
     .hero-ajuda {
         position: relative;
-        background-image: linear-gradient(rgba(0, 15, 118, 0.85), rgba(3, 37, 208, 0.85)), url("/assets/img/backgrounds/background-image-website-top.webp");
+        --foto-hero: url("/assets/img/backgrounds/background-image-website-top.webp");
         background-size: cover;
         background-position: center;
         padding: 100px 0 80px;
@@ -176,7 +176,7 @@ import "../styles/global.css";
 
     .actions-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
         gap: var(--space-24);
     }
 

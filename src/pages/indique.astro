@@ -5,7 +5,7 @@ import "../styles/global.css";
 
 <Layout title="Indique e Ganhe - Zamtech Fibra Óptica">
 
-    <section class="section-dark section indique-hero">
+    <section class="hero-fotografico section indique-hero">
         <div class="container indique-hero-content">
             <span class="chip-brand">Programa de Indicação</span>
             <h1>Indique a Zamtech e ganhe até <span class="text-gradient">100% de desconto</span> na sua fatura</h1>
@@ -397,6 +397,7 @@ import "../styles/global.css";
 <style>
 
     .indique-hero {
+        --foto-hero: url("/assets/img/regulamento-img/duas-amigas-ao-ar-livre-com-smartphone-e-fones-de-ouvido_23-2148655919.jpg");
         text-align: center;
     }
 
@@ -440,7 +441,7 @@ import "../styles/global.css";
 
     .steps-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
         gap: var(--space-24);
         margin-top: var(--space-32);
     }
@@ -496,7 +497,7 @@ import "../styles/global.css";
 
     .calculo-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
         gap: var(--space-24);
         text-align: center;
     }
@@ -552,7 +553,7 @@ import "../styles/global.css";
 
     .regras-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
         gap: var(--space-20);
         margin-top: var(--space-32);
     }

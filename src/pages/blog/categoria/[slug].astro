@@ -28,12 +28,14 @@ const recentes = todosOsArtigos.slice(0, 3);
 >
     <link rel="stylesheet" href="/blog/assets/blog.css" />
 
-    <main class="blog-listagem section container">
+    <header class="hero-fotografico blog-abertura section">
         <h1 class="blog-titulo-pagina">Blog Zamtech</h1>
         <p class="blog-subtitulo-pagina">
             {artigos.length} artigo{artigos.length === 1 ? '' : 's'} em <strong>{nomeCategoria}</strong>
             &middot; <a href="/blog/">limpar filtro</a>
         </p>
+    </header>
+    <main class="blog-listagem section container">
 
         <div class="blog-layout">
             <SidebarBlog categorias={categorias} recentes={recentes} categoriaAtiva={slug} />

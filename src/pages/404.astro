@@ -4,7 +4,7 @@ import "../styles/global.css";
 ---
 
 <Layout title="404 - Página Não Encontrada | Zamtech Fibra Óptica">
-    <section class="error-section">
+    <section class="error-section hero-fotografico">
         <div class="container error-container">
             <img
                 src="/assets/img/ada-avatar/ada-com-duvida.webp"
@@ -121,7 +121,7 @@ import "../styles/global.css";
         align-items: center;
         justify-content: center;
         padding: var(--space-48) 0;
-        background: var(--color-gray-light);
+        --foto-hero: url("/assets/img/backgrounds/background-image-website-top.webp");
         color: var(--color-gray-dark);
         position: relative;
         overflow: hidden;
@@ -159,10 +159,7 @@ import "../styles/global.css";
         letter-spacing: -2px;
         position: relative;
         z-index: 2;
-        background: var(--gradient-brand);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
+        color: white;
         filter: drop-shadow(0 12px 28px rgba(3, 37, 208, 0.25));
     }
 
@@ -199,13 +196,13 @@ import "../styles/global.css";
 
     .error-header h1 {
         font-size: var(--fs-h1);
-        color: var(--color-gray-medium);
+        color: white;
         margin-bottom: var(--space-12);
     }
 
     .error-header p {
         font-size: var(--fs-body);
-        color: var(--color-gray-medium);
+        color: white;
         max-width: 550px;
         margin: 0 auto var(--space-32);
         line-height: 1.6;
@@ -229,7 +226,7 @@ import "../styles/global.css";
 
     .useful-links-section h2 {
         font-size: var(--fs-h4);
-        color: var(--color-gray-medium);
+        color: white;
         margin-bottom: var(--space-24);
         font-weight: 600;
     }

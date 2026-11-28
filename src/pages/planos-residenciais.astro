@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import ChamadaAda from "../components/ChamadaAda.astro";
 import CardPlano from "../components/CardPlano.astro";
 import "../styles/global.css";
 
@@ -60,7 +61,7 @@ const adicionaisResidencial = [
                     velocidade="800 Mega + Wi-Fi na Casa Toda"
                     precoBase={129.90}
                     badge="RECOMENDADO PARA CASAS MAIORES"
-                    imagemFundo="/assets/img/duas-raparigas-no-computador-a-noite_169016-60376.jpg"
+                    imagemFundo="/assets/img/duas-raparigas-no-computador-a-noite_169016-60376.jpg" posicaoFundo="50% 31%"
                     isFeatured={true}
                     recursos={[
                         "1 Ponto Extra Wi-Fi Mesh Incluso",
@@ -80,7 +81,7 @@ const adicionaisResidencial = [
                     precoBase={139.90}
                     badge="COMBO SEGURANÇA RESIDENCIAL"
                     imagemFundo="/assets/img/sorridente-menina-sentada-no-sofa-e-usando-laptop-na-sala-de-estar_637285-3969.jpg"
-                    posicaoFundo="top"
+                    posicaoFundo="50% 64%"
                     recursos={[
                         "1 Câmera de Monitoramento em comodato",
                         "Gravação de vídeo 100% salva na nuvem",
@@ -215,17 +216,10 @@ const adicionaisResidencial = [
         </div>
     </section>
 
-    <section class="section section-cta">
-        <div class="container cta-box">
-            <h2>Ainda em dúvida sobre qual plano escolher?</h2>
-            <p>
-                Nossa equipe de especialistas te ajuda a entender quantos Mega a sua casa realmente precisa, sem empurrar serviços desnecessários.
-            </p>
-            <a href="https://wa.me/5527995057736?text=Ol%C3%A1%21%20Gostaria%20de%20falar%20com%20um%20consultor%20corporativo." class="btn btn-yellow" target="_blank">
-                Falar com um Atendente
-            </a>
-        </div>
-    </section>
+    <ChamadaAda titulo="Ainda em dúvida sobre qual plano escolher?">
+        <Fragment slot="descricao">Nossa equipe de especialistas te ajuda a entender quantos Mega a sua casa realmente precisa, sem empurrar serviços desnecessários.</Fragment>
+        <a href="https://wa.me/5527995057736?text=Ol%C3%A1%21%20Gostaria%20de%20receber%20ajuda%20para%20escolher%20um%20plano%20residencial." class="btn btn-yellow" target="_blank">Falar com um Atendente</a>
+    </ChamadaAda>
 </Layout>
 
 <script>
@@ -379,6 +373,11 @@ const adicionaisResidencial = [
         cursor: pointer;
     }
 
+    @media (max-width: 620px) {
+        .switch-container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: var(--radius-lg); }
+        .switch-btn { flex-direction: column; align-items: center; justify-content: center; padding: .65rem .5rem; border-radius: var(--radius-md); }
+    }
+
     .switch-btn.active {
         background: var(--gradient-brand);
         color: var(--color-white);
@@ -396,7 +395,7 @@ const adicionaisResidencial = [
 
     .plans-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
         gap: var(--space-32);
     }
 
@@ -516,25 +515,4 @@ const adicionaisResidencial = [
         font-weight: 900;
     }
 
-    .section-cta {
-        background-color: var(--color-dark-blue);
-        color: var(--color-white);
-        text-align: center;
-    }
-
-    .cta-box {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: var(--space-16);
-        max-width: 700px;
-    }
-
-    .cta-box h2 {
-        font-size: var(--fs-h2);
-    }
-
-    .cta-box p {
-        color: var(--color-gray-low);
-    }
 </style>

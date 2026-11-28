@@ -451,3 +451,26 @@ p {
     font-weight: 700;
     letter-spacing: 0.02em;
 }
+
+:where(h1, h2, h3) { text-wrap: balance; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* Fundo comum para as aberturas com fotografia. */
+.hero-fotografico {
+    color: white;
+    background-color: #101828;
+    background-image: linear-gradient(var(--sombra-hero), var(--sombra-hero)), var(--foto-hero);
+    --sombra-hero: rgba(0, 0, 0, .66);
+    background-size: cover;
+    background-position: var(--foco-hero, center 40%);
+    background-repeat: no-repeat;
+}
+
+.hero-fotografico .text-gradient { background: none; color: white; }

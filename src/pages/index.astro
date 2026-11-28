@@ -919,14 +919,14 @@ import Layout from "../layouts/Layout.astro";
 
     .grid-2-cols {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
         gap: var(--space-24);
         width: 100%;
     }
 
     .grid-3-cols {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
         gap: var(--space-24);
         width: 100%;
     }
@@ -1017,10 +1017,10 @@ import Layout from "../layouts/Layout.astro";
 
     .plans-showcase {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
         gap: var(--space-24);
         width: 100%;
-        align-items: center;
+        align-items: stretch;
     }
 
 .badge-group.space-top-padding {
@@ -1049,8 +1049,7 @@ import Layout from "../layouts/Layout.astro";
         background: var(--gradient-brand);
         color: var(--color-white);
         border: 2px solid var(--color-secondary);
-        padding-top: var(--space-48);
-        padding-bottom: var(--space-64);
+        padding-block: var(--space-32);
     }
 
     .plan-card--featured:hover {
@@ -1587,7 +1586,8 @@ import Layout from "../layouts/Layout.astro";
         position: relative;
         width: 100%;
         overflow: hidden;
-        background-color: rgba(0, 0, 0, 0.6);
+        isolation: isolate;
+        background-color: #081735;
     }
 
     .vid-bg-camera video {
@@ -1599,6 +1599,7 @@ import Layout from "../layouts/Layout.astro";
         left: 50%;
         transform: translate(-50%, -50%);
         z-index: -1;
+        opacity: .35;
     }
 
     .container.vid-bg-camera-copy {
@@ -1816,7 +1817,7 @@ import Layout from "../layouts/Layout.astro";
 
     .camera-banner-card {
         position: relative;
-        width: 70%;
+        width: min(calc(100% - 2rem), 72rem);
         background: linear-gradient(
             19deg,
             rgba(7, 86, 255, 0.68) 0%,
@@ -1828,7 +1829,7 @@ import Layout from "../layouts/Layout.astro";
         align-items: center;
         justify-content: space-between;
         gap: var(--space-32);
-        padding: var(--space-48) var(--space-64);
+        padding: clamp(1.5rem, 4vw, 4rem);
         color: var(--color-white);
         margin: var(--space-48) 0;
     }
@@ -1867,12 +1868,11 @@ import Layout from "../layouts/Layout.astro";
     }
 
     .camera-banner-img {
-        width: 320px;
+        width: clamp(13rem, 24vw, 20rem);
         height: auto;
         object-fit: contain;
 
-        margin-top: -72px;
-        margin-bottom: -72px;
+        margin: 0;
     }
 
     @media (max-width: 900px) {
@@ -1898,8 +1898,7 @@ import Layout from "../layouts/Layout.astro";
 
         .camera-banner-img {
             width: 220px;
-            margin-top: -64;
-            margin-bottom: -25;
+            max-width: 100%;
         }
     }
 

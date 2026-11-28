@@ -4,7 +4,7 @@ import "../styles/global.css";
 ---
 
 <Layout title="Regulamentos e Documentos Legais - Zamtech Fibra Óptica">
-    <section class="hero-regulamentos-hub">
+    <section class="hero-regulamentos-hub hero-fotografico">
         <div class="container hero-content">
             <span class="badge-hero">Transparência e Compromisso</span>
             <h1>Central de Regulamentos e Documentos Legais</h1>
@@ -137,7 +137,7 @@ import "../styles/global.css";
 <style>
     .hero-regulamentos-hub {
         position: relative;
-        background-image: linear-gradient(rgba(0, 15, 118, 0.85), rgba(3, 37, 208, 0.85)), url("/assets/img/regulamento-img/2151027883.jpg");
+        --foto-hero: url("/assets/img/regulamento-img/2151027883.jpg");
         background-size: cover;
         background-position: center;
         padding: 100px 0 80px;
@@ -186,7 +186,7 @@ import "../styles/global.css";
 
     .regulamentos-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
         gap: var(--space-24);
         margin-bottom: var(--space-48);
     }

@@ -1,93 +1,3 @@
-:root {
-    --color-primary: #0325D0;
-    --color-secondary: #0756FF;
-    --color-dark-blue: #000F76;
-    --color-white: #FFFFFF;
-    --color-black: #000000;
-    --color-gray-light: #f5f5f5;
-    --color-gray-dark: #141414;
-    --color-gray-medium: #525252;
-    --color-gray-low: #a3a3a3;
-    --color-border: rgba(3, 37, 208, 0.18);
-
-    --font-display: 'Red Hat Display', sans-serif;
-    --font-text: 'Red Hat Text', sans-serif;
-
-    --fs-caption: 0.8125rem;
-    --fs-sm: 0.9375rem;
-    --fs-body: 1.0625rem;
-    --fs-h5: 1.125rem;
-    --fs-h4: 1.3125rem;
-    --fs-h3: 1.5rem;
-    --fs-h2: 1.875rem;
-    --fs-h1: 2.375rem;
-
-    --space-4: 0.25rem;
-    --space-8: 0.5rem;
-    --space-12: 0.75rem;
-    --space-16: 1rem;
-    --space-24: 1.5rem;
-    --space-32: 2rem;
-    --space-48: 3rem;
-    --space-64: 4rem;
-
-    --radius-sm: 3px;
-    --radius-md: 6px;
-    --radius-lg: 10px;
-    --radius-full: 9999px;
-
-    --gradient-brand: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
-    --gradient-signal: linear-gradient(120deg, var(--color-dark-blue) 0%, var(--color-primary) 55%, var(--color-secondary) 100%);
-    --elevation-1: 0 1px 2px rgba(3, 15, 60, 0.05), 0 1px 1px rgba(3, 15, 60, 0.06);
-    --elevation-2: 0 3px 10px rgba(3, 15, 60, 0.08), 0 1px 3px rgba(3, 15, 60, 0.06);
-    --elevation-3: 0 10px 25px rgba(3, 15, 60, 0.18);
-    --transition-default: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --ease-brand: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.margin-compensa { padding-top: 60px; }
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-    font-family: var(--font-text);
-    font-size: var(--fs-body);
-    line-height: 1.6;
-    background-color: var(--color-white);
-    color: var(--color-gray-dark);
-    -webkit-font-smoothing: antialiased;
-}
-
-a { color: inherit; text-decoration: none; }
-img { max-width: 100%; height: auto; display: block; }
-
-button {
-    font-family: inherit;
-    border: none;
-    cursor: pointer;
-    background: none;
-}
-
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-select:focus-visible {
-    outline: 2px solid var(--color-secondary);
-    outline-offset: 3px;
-    border-radius: var(--radius-sm);
-}
-
-h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; line-height: 1.25; }
-
-.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 var(--space-16); }
-.section { padding-top: var(--space-48); padding-bottom: var(--space-48); }
-
-@media (min-width: 768px) {
-    .container { padding: 0 var(--space-24); }
-    .section { padding-top: var(--space-64); padding-bottom: var(--space-64); }
-}
-
 .blog-titulo-pagina { font-size: var(--fs-h1); color: var(--color-primary); text-align: center; }
 .blog-subtitulo-pagina { text-align: center; color: var(--color-gray-medium); margin-top: var(--space-8); margin-bottom: var(--space-48); }
 
@@ -100,7 +10,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; line-height
 
 .blog-layout {
     display: grid;
-    grid-template-columns: 320px 1fr;
+    grid-template-columns: minmax(15rem, 20rem) minmax(0, 1fr);
     gap: 3rem;
     align-items: start;
 }
@@ -143,7 +53,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; line-height
 .sidebar-card-banner {
     position: relative;
     width: 100%;
-    height: 100px;
+    aspect-ratio: 16 / 9;
     border-radius: var(--radius-md) var(--radius-md) 0 0;
     overflow: hidden;
 }
@@ -471,13 +381,13 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; line-height
 
 .blog-card:hover { box-shadow: var(--elevation-2); transform: translateY(-2px); }
 
-.blog-card-imagem { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+.blog-card-imagem { width: 100%; aspect-ratio: 16/10; object-fit: contain; background: var(--color-gray-light); }
 
 .blog-card-corpo { padding: var(--space-16) var(--space-20, var(--space-16)); display: flex; flex-direction: column; gap: var(--space-8); flex: 1; }
 
 .blog-card-topo { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); }
 
-.blog-card-data { font-size: var(--fs-caption); color: var(--color-gray-low); font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; }
+.blog-card-data { font-size: var(--fs-caption); color: var(--color-gray-medium); font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; }
 
 .blog-card-categoria {
     display: inline-flex;
@@ -532,8 +442,10 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; line-height
 
 .artigo-imagem-capa {
     width: 100%;
-    max-height: 480px;
-    object-fit: cover;
+    height: auto;
+    max-height: min(76vh, 48rem);
+    object-fit: contain;
+    background: var(--color-gray-light);
     border-radius: var(--radius-lg);
     margin-bottom: var(--space-32);
 }
@@ -784,3 +696,12 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; line-height
 .comentario-status { font-size: var(--fs-sm); }
 .comentario-status--ok { color: var(--color-primary); }
 .comentario-status--erro { color: #e0245e; }
+
+.blog-abertura {
+    --foto-hero: url("/assets/img/os-alunos-trabalham-juntos-em-um-laptop_1098-1058.jpg");
+    padding-inline: 1rem;
+}
+.blog-abertura .blog-titulo-pagina,
+.blog-abertura .blog-subtitulo-pagina { color: white; }
+.blog-abertura .blog-subtitulo-pagina { margin-bottom: 0; }
+.blog-abertura a { color: inherit; text-decoration: underline; }

@@ -1,0 +1,50 @@
+---
+interface Props {
+    titulo: string;
+    empresarial?: boolean;
+}
+
+const { titulo, empresarial = false } = Astro.props;
+const foto = empresarial ? "ada-com-laptop-corporativo" : "ada-apresentando-roteador";
+---
+
+<section class:list={["chamada-ada", { empresarial }]}>
+    <div class="container composicao">
+        <div class="mensagem">
+            <h2>{titulo}</h2>
+            <p><slot name="descricao" /></p>
+        </div>
+        <div class="acoes"><slot /></div>
+        <img class="ada" src={`/assets/img/ada-avatar/${foto}.webp`} width={empresarial ? 487 : 469} height="720" alt="" loading="lazy" decoding="async" />
+    </div>
+</section>
+
+<style>
+    .chamada-ada {
+        color: #101d52;
+        background: radial-gradient(ellipse at 75% 100%, #bbcafa, transparent 55%), #eef2ff;
+    }
+    .empresarial {
+        color: white;
+        background: radial-gradient(ellipse at 76% 100%, #364da2, transparent 60%), #101c46;
+    }
+    .composicao {
+        max-width: 1040px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(12rem, .6fr);
+        grid-template-rows: auto auto;
+        column-gap: clamp(1.5rem, 5vw, 5rem);
+    }
+    .mensagem { grid-area: 1 / 1; align-self: end; padding-top: 2.5rem; }
+    h2 { max-width: 23ch; font-size: clamp(1.6rem, 3vw, 2.5rem); line-height: 1.12; }
+    p { margin-top: .85rem; max-width: 54ch; line-height: 1.55; }
+    .acoes { grid-area: 2 / 1; display: flex; flex-wrap: wrap; align-content: start; gap: .65rem; padding-block: 1.25rem 2.5rem; }
+    .ada { grid-area: 1 / 2 / 3; align-self: end; justify-self: center; width: auto; height: clamp(17rem, 26vw, 22rem); max-width: 100%; object-fit: contain; object-position: center bottom; }
+    @media (max-width: 640px) {
+        .composicao { grid-template-columns: minmax(0, 1fr) minmax(5.8rem, 29%); grid-template-rows: auto auto; gap: .5rem; }
+        .mensagem { grid-area: 1 / 1 / 2 / 3; padding-top: 2rem; }
+        .acoes { grid-area: 2 / 1; align-self: center; padding-block: .75rem 1.5rem; }
+        .ada { grid-area: 2 / 2; height: auto; width: 100%; }
+        .acoes :global(.btn) { max-width: 100%; white-space: normal; padding-inline: .85rem; text-align: center; }
+    }
+</style>

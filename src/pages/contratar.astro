@@ -11,7 +11,7 @@ const adicionaisResidencial = [
 ---
 
 <Layout title="Contratar Zamtech - Fibra Óptica em poucos passos">
-    <section class="section-dark section contratar-hero">
+    <section class="hero-fotografico section contratar-hero">
         <div class="container contratar-hero-content">
             <span class="chip-brand">Contratação rápida</span>
             <h1>Vamos deixar sua internet <span class="text-gradient">pronta em poucos passos</span></h1>
@@ -88,7 +88,7 @@ const adicionaisResidencial = [
                             nome="ZAMTECH 800 - Ultra Mesh"
                             velocidade="800 Mega + Wi-Fi na Casa Toda"
                             precoBase={129.90}
-                            imagemFundo="/assets/img/duas-raparigas-no-computador-a-noite_169016-60376.jpg"
+                            imagemFundo="/assets/img/duas-raparigas-no-computador-a-noite_169016-60376.jpg" posicaoFundo="50% 31%"
                             badge="RECOMENDADO PARA CASAS MAIORES"
                             isFeatured={true}
                             modo="selecionar"
@@ -108,7 +108,7 @@ const adicionaisResidencial = [
                             velocidade="800 Mega + Câmera em Nuvem"
                             precoBase={139.90}
                             imagemFundo="/assets/img/sorridente-menina-sentada-no-sofa-e-usando-laptop-na-sala-de-estar_637285-3969.jpg"
-                            posicaoFundo="top"
+                            posicaoFundo="50% 64%"
                             badge="COMBO SEGURANÇA RESIDENCIAL"
                             modo="selecionar"
                             recursos={[
@@ -640,6 +640,7 @@ const adicionaisResidencial = [
 
 <style>
     .contratar-hero {
+        --foto-hero: url("/assets/img/irmaos-de-alto-angulo-sorridente-com-laptop_23-2148355266.jpg");
         text-align: center;
     }
 
@@ -895,7 +896,7 @@ const adicionaisResidencial = [
 
     .planos-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
         gap: var(--space-24) var(--space-32);
         margin-bottom: var(--space-24);
         align-items: stretch;
