@@ -89,6 +89,7 @@ import Layout from "../layouts/Layout.astro";
                     <input
                         type="text"
                         id="viabilidade-cep"
+                        aria-label="CEP" autocomplete="postal-code"
                         name="cep"
                         class="viabilidade-search-input viabilidade-search-input--cep"
                         placeholder="Seu CEP"
@@ -99,6 +100,7 @@ import Layout from "../layouts/Layout.astro";
                     <input
                         type="text"
                         id="viabilidade-numero"
+                        aria-label="Número da casa ou prédio"
                         name="numero"
                         class="viabilidade-search-input viabilidade-search-input--numero"
                         placeholder="Número"
@@ -110,9 +112,9 @@ import Layout from "../layouts/Layout.astro";
                     </button>
                 </form>
 
-                <p id="viabilidade-cep-status" class="viabilidade-cep-status" hidden></p>
+                <p id="viabilidade-cep-status" role="status" class="viabilidade-cep-status" hidden></p>
 
-                <div id="viabilidade-resultado" class="viabilidade-resultado" hidden></div>
+                <div id="viabilidade-resultado" aria-live="polite" class="viabilidade-resultado" hidden></div>
             </div>
         </section>
 
@@ -773,6 +775,7 @@ import Layout from "../layouts/Layout.astro";
 
         consultarViaCep(digitos)
             .then((data) => {
+                if (inputCep.value.replace(/\D/g, "") !== digitos) return;
                 if (data.erro) {
                     mostrarStatusCep("Não achei esse CEP. Confere se digitou certinho.", "erro");
                     return;
@@ -781,6 +784,7 @@ import Layout from "../layouts/Layout.astro";
                 mostrarStatusCep(`✓ ${partes.join(", ")}`, "ok");
             })
             .catch(() => {
+                if (inputCep.value.replace(/\D/g, "") !== digitos) return;
                 mostrarStatusCep("Não consegui confirmar o CEP agora, mas pode tentar Verificar mesmo assim.", "erro");
             });
     });

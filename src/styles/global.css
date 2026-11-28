@@ -51,6 +51,8 @@
 
     --space-16: 1rem;
 
+    --space-20: 1.25rem;
+
     --space-24: 1.5rem;
 
     --space-32: 2rem;
@@ -155,9 +157,30 @@ select:focus-visible {
     border-radius: var(--radius-sm);
 }
 
-[data-reveal] {
+body:has(dialog:modal) {
+    overflow: hidden;
+}
+
+.skip-link {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 100001;
+    padding: 10px 16px;
+    color: white;
+    background: var(--color-dark-blue);
+    transform: translateY(-150%);
+}
+
+.skip-link:focus { transform: none; }
+[id] { scroll-margin-top: 76px; }
+
+.reveal-ready [data-reveal]:not(.is-visible) {
     opacity: 0;
     transform: translateY(28px);
+}
+
+[data-reveal] {
     transition: opacity 0.7s var(--ease-brand), transform 0.7s var(--ease-brand);
     will-change: opacity, transform;
 }
@@ -173,6 +196,8 @@ select:focus-visible {
 [data-reveal][data-reveal-atraso="4"] { transition-delay: 0.4s; }
 
 @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal-ready [data-reveal]:not(.is-visible),
     [data-reveal] {
         opacity: 1;
         transform: none;

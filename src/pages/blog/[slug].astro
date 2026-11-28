@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import CardArtigo from '../../components/blog/CardArtigo.astro';
 import {
     buscarTodosOsArtigos,
-    buscarArtigoPorSlug,
+    type ArtigoWP,
     buscarComentarios,
     tempoDeLeitura,
     formatarDataLeitura,
@@ -12,15 +12,10 @@ import {
 
 export async function getStaticPaths() {
     const artigos = await buscarTodosOsArtigos();
-    return artigos.map((artigo) => ({ params: { slug: artigo.slug } }));
+    return artigos.map((artigo) => ({ params: { slug: artigo.slug }, props: { artigo } }));
 }
 
-const { slug } = Astro.params;
-const artigo = await buscarArtigoPorSlug(slug!);
-
-if (!artigo) {
-    return Astro.redirect('/404');
-}
+const { artigo } = Astro.props as { artigo: ArtigoWP };
 
 const comentarios = await buscarComentarios(artigo.id);
 

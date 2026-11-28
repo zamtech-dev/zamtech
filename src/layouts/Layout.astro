@@ -53,8 +53,9 @@ const ogImage = ogImageProp || "https://zamtech.com.br/assets/img/backgrounds/ba
     <link rel="apple-touch-icon" href="/assets/icons/website-global-icons/icon-zamtech.svg">
 </head>
 <body class="margin-compensa">
+    <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
     <Header />
-    <slot />
+    <div id="conteudo-principal" tabindex="-1"><slot /></div>
     <Footer />
     <ConsentimentoLGPD />
     <BotaoWhatsApp />
@@ -63,33 +64,32 @@ const ogImage = ogImageProp || "https://zamtech.com.br/assets/img/backgrounds/ba
     <div class="cep-float-bar" id="cepFloatBar">
         <div class="container cep-float-bar-inner">
             <p>Verificar viabilidade em minha residência</p>
-            <button type="button" class="btn btn-primary cep-float-bar-btn" id="cepFloatBarBtn">
+            <button type="button" class="btn btn-primary cep-float-bar-btn" id="cepFloatBarBtn" aria-controls="cepPanel" aria-haspopup="dialog">
                 Informe seu CEP e confira
             </button>
         </div>
     </div>
 
-    <div class="cep-panel-overlay" id="cepPanelOverlay"></div>
-    <aside class="cep-panel" id="cepPanel" aria-hidden="true" aria-label="Verificar cobertura Zamtech">
+    <dialog class="cep-panel" id="cepPanel" closedby="any" aria-label="Verificar cobertura Zamtech">
         <button type="button" class="cep-panel-close" id="cepPanelClose" aria-label="Fechar">✕</button>
         <h3>Antes de continuar, vamos verificar se a Zamtech chegou até você?</h3>
 
-        <div class="cep-panel-form">
+        <form class="cep-panel-form">
             <label for="cepPanelCep">CEP</label>
-            <input id="cepPanelCep" type="text" inputmode="numeric" maxlength="9" placeholder="Digite seu CEP" autocomplete="off" />
+            <input id="cepPanelCep" type="text" inputmode="numeric" maxlength="9" placeholder="Digite seu CEP" autocomplete="postal-code" required autofocus />
 
             <label for="cepPanelNumero">Número</label>
-            <input id="cepPanelNumero" type="text" maxlength="7" placeholder="Nº casa/prédio" autocomplete="off" />
+            <input id="cepPanelNumero" type="text" maxlength="7" placeholder="Nº casa/prédio" required />
 
-            <p id="cepPanelCepStatus" class="cep-panel-status" hidden></p>
+            <p id="cepPanelCepStatus" class="cep-panel-status" role="status" hidden></p>
 
-            <button type="button" class="btn btn-primary cep-panel-submit" id="cepPanelSubmit">
+            <button type="submit" class="btn btn-primary cep-panel-submit" id="cepPanelSubmit">
                 <span id="cepPanelSubmitTexto">Verificar endereço</span>
             </button>
 
-            <p id="cepPanelResultado" class="cep-panel-resultado" hidden></p>
-        </div>
-    </aside>
+            <div id="cepPanelResultado" class="cep-panel-resultado" role="status" hidden></div>
+        </form>
+    </dialog>
 </body>
 <style>
     .margin-compensa {
@@ -106,12 +106,14 @@ const ogImage = ogImageProp || "https://zamtech.com.br/assets/img/backgrounds/ba
         display: flex;
         justify-content: center;
         pointer-events: none;
+        visibility: hidden;
         opacity: 0;
         transform: translateY(16px);
         transition: opacity 0.35s var(--ease-brand), transform 0.35s var(--ease-brand);
     }
 
     .cep-float-bar.is-visible {
+        visibility: visible;
         opacity: 1;
         transform: translateY(0);
         pointer-events: auto;
@@ -152,20 +154,8 @@ const ogImage = ogImageProp || "https://zamtech.com.br/assets/img/backgrounds/ba
     }
 
     
-    .cep-panel-overlay {
-        position: fixed;
-        inset: 0;
+    .cep-panel::backdrop {
         background: rgba(0, 4, 30, 0.45);
-        
-        z-index: 99999;
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.35s var(--ease-brand);
-    }
-
-    .cep-panel-overlay.is-open {
-        opacity: 1;
-        pointer-events: auto;
     }
 
     .cep-panel {
@@ -178,14 +168,15 @@ const ogImage = ogImageProp || "https://zamtech.com.br/assets/img/backgrounds/ba
         background: var(--color-white);
         box-shadow: -8px 0 32px rgba(3, 15, 60, 0.18);
         padding: var(--space-64) var(--space-24) var(--space-24);
-        transform: translateX(100%);
-        transition: transform 0.4s var(--ease-brand);
+        margin: 0 0 0 auto;
+        height: 100%;
+        max-height: 100%;
+        max-width: 100%;
+        border: 0;
         overflow-y: auto;
     }
 
-    .cep-panel.is-open {
-        transform: translateX(0);
-    }
+
 
     .cep-panel h3 {
         font-size: var(--fs-h4);
@@ -305,9 +296,10 @@ const ogImage = ogImageProp || "https://zamtech.com.br/assets/img/backgrounds/ba
                     }
                 });
             },
-            { threshold: 0.15, rootMargin: "0px 0px -60px 0px" }
+            { threshold: 0, rootMargin: "0px 0px -60px 0px" }
         );
         elementosRevelar.forEach((el) => observerRevelar.observe(el));
+        document.documentElement.classList.add("reveal-ready");
     }
 </script>
 <script>
@@ -316,8 +308,7 @@ const ogImage = ogImageProp || "https://zamtech.com.br/assets/img/backgrounds/ba
 
     const barra = document.getElementById("cepFloatBar") as HTMLDivElement;
     const btnAbrir = document.getElementById("cepFloatBarBtn") as HTMLButtonElement;
-    const overlay = document.getElementById("cepPanelOverlay") as HTMLDivElement;
-    const painel = document.getElementById("cepPanel") as HTMLElement;
+    const painel = document.getElementById("cepPanel") as HTMLDialogElement;
     const btnFechar = document.getElementById("cepPanelClose") as HTMLButtonElement;
     const inputCep = document.getElementById("cepPanelCep") as HTMLInputElement;
     const inputNumero = document.getElementById("cepPanelNumero") as HTMLInputElement;
@@ -336,7 +327,7 @@ const ogImage = ogImageProp || "https://zamtech.com.br/assets/img/backgrounds/ba
             barra.classList.remove("is-visible");
             return;
         }
-        if (painel.classList.contains("is-open")) {
+        if (painel.open) {
             barra.classList.remove("is-visible");
             return;
         }
@@ -361,28 +352,14 @@ const ogImage = ogImageProp || "https://zamtech.com.br/assets/img/backgrounds/ba
     window.addEventListener("resize", atualizarVisibilidadeBarra, { passive: true });
     atualizarVisibilidadeBarra();
 
-    function abrirPainel() {
-        painel.classList.add("is-open");
-        overlay.classList.add("is-open");
-        painel.setAttribute("aria-hidden", "false");
-        document.body.style.overflow = "hidden";
-        barra.classList.remove("is-visible");
-        window.setTimeout(() => inputCep.focus(), 300);
-    }
-
-    function fecharPainel() {
-        painel.classList.remove("is-open");
-        overlay.classList.remove("is-open");
-        painel.setAttribute("aria-hidden", "true");
-        document.body.style.overflow = "";
+    btnAbrir.addEventListener("click", () => {
+        painel.showModal();
         atualizarVisibilidadeBarra();
-    }
-
-    btnAbrir.addEventListener("click", abrirPainel);
-    btnFechar.addEventListener("click", fecharPainel);
-    overlay.addEventListener("click", fecharPainel);
-    document.addEventListener("keydown", (ev) => {
-        if (ev.key === "Escape" && painel.classList.contains("is-open")) fecharPainel();
+    });
+    btnFechar.addEventListener("click", () => painel.close());
+    painel.addEventListener("close", () => {
+        atualizarVisibilidadeBarra();
+        btnAbrir.focus({ preventScroll: true });
     });
 
     function mostrarStatusCep(texto: string, tipo: "ok" | "erro") {
@@ -404,6 +381,7 @@ const ogImage = ogImageProp || "https://zamtech.com.br/assets/img/backgrounds/ba
 
         consultarViaCep(digitos)
             .then((data) => {
+                if (inputCep.value.replace(/\D/g, "") !== digitos) return;
                 if (data.erro) {
                     mostrarStatusCep("Não achei esse CEP. Confere se digitou certinho.", "erro");
                     return;
@@ -412,6 +390,7 @@ const ogImage = ogImageProp || "https://zamtech.com.br/assets/img/backgrounds/ba
                 mostrarStatusCep(`✓ ${partes.join(", ")}`, "ok");
             })
             .catch(() => {
+                if (inputCep.value.replace(/\D/g, "") !== digitos) return;
                 mostrarStatusCep("Não consegui confirmar o CEP agora, mas pode tentar Verificar mesmo assim.", "erro");
             });
     });
@@ -422,7 +401,8 @@ const ogImage = ogImageProp || "https://zamtech.com.br/assets/img/backgrounds/ba
         resultado.hidden = false;
     }
 
-    btnVerificar.addEventListener("click", async () => {
+    btnVerificar.form?.addEventListener("submit", async (event) => {
+        event.preventDefault();
         const cep = inputCep.value.replace(/\D/g, "");
         const numero = inputNumero.value.trim();
 
@@ -453,13 +433,13 @@ const ogImage = ogImageProp || "https://zamtech.com.br/assets/img/backgrounds/ba
                 mostrarResultado(`
                     <p>${data.mensagem}</p>
                     ${data.endereco_encontrado ? `<p>${data.endereco_encontrado}</p>` : ""}
-                    <a href="${WHATSAPP_COMERCIAL}" target="_blank" rel="noopener noreferrer" class="btn btn-outlined-light">Falar no WhatsApp</a>
+                    <a href="${WHATSAPP_COMERCIAL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Falar no WhatsApp</a>
                 `, "aviso");
             }
         } catch (error) {
             mostrarResultado(`
                 <p>Não consegui falar com o servidor agora. Tenta de novo em instantes ou fala com a gente:</p>
-                <a href="${WHATSAPP_COMERCIAL}" target="_blank" rel="noopener noreferrer" class="btn btn-outlined-light">Falar no WhatsApp</a>
+                <a href="${WHATSAPP_COMERCIAL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Falar no WhatsApp</a>
             `, "erro");
         } finally {
             btnVerificar.disabled = false;

@@ -7,7 +7,7 @@
         <a href="/" class="brand-logo-link">
             <img
                 src="/assets/icons/logo-zamtech.svg"
-                alt="Zamtech Logo"
+                alt="Zamtech, página inicial"
                 class="brand-logo"
             />
         </a>
@@ -18,17 +18,17 @@
                 <li><a href="/planos-empresariais">Planos Empresariais</a></li>
                 <li><a href="/blog">Blog</a></li>
             </ul>
-            <button type="button" class="btn-menu-toggle" id="open-menu">
-                <img src="/assets/icons/listras-menu.svg" alt="Ícone de Menu" />
+            <button type="button" class="btn-menu-toggle" id="open-menu" aria-controls="sidebar-menu" aria-haspopup="dialog" aria-expanded="false">
+                <img src="/assets/icons/listras-menu.svg" alt="" />
                 <span>MENU</span>
             </button>
         </div>
     </div>
 </header>
 
-<div class="menu-overlay" id="menu-overlay"></div>
 
-<aside class="sidebar-menu" id="sidebar-menu">
+
+<dialog class="sidebar-menu" id="sidebar-menu" aria-label="Menu principal" closedby="any">
     <div class="sidebar-header">
         <button
             type="button"
@@ -157,13 +157,13 @@
                         />
                         <span>Planos empresariais</span>
                     </a>
-                    <a href="/disponibilidade" class="sub-link">
+                    <a href="https://wa.me/5527995057736?text=Gostaria%20de%20consultar%20a%20cobertura%20para%20minha%20empresa." class="sub-link">
                         <img
                             src="/assets/icons/others-icons/relogio-disponibilidade.svg"
                             alt=""
                             class="item-icon"
                         />
-                        <span>Consultar disponibilidade</span>
+                        <span>Consultar cobertura pelo WhatsApp</span>
                     </a>
                 </div>
             </details>
@@ -265,14 +265,14 @@
                         />
                         <span>Google Play Store</span>
                     </a>
-                    <a href="#" target="_blank" class="sub-link disabled">
+                    <span class="sub-link disabled">
                         <img
                             src="/assets/icons/others-icons/apple-store.svg"
                             alt=""
                             class="item-icon"
                         />
-                        <span>Apple Store</span>
-                    </a>
+                        <span>App Store · indisponível</span>
+                    </span>
                 </div>
             </details>
         </div>
@@ -379,31 +379,22 @@
             </details>
         </div>
     </div>
-</aside>
+</dialog>
 
 <script>
     const btnOpen = document.getElementById("open-menu");
     const btnClose = document.getElementById("close-menu");
     const sidebar = document.getElementById("sidebar-menu");
-    const overlay = document.getElementById("menu-overlay");
+
     const header = document.getElementById("main-header");
 
-    if (btnOpen && sidebar && overlay) {
-        const openMenu = () => {
-            sidebar.classList.add("active");
-            overlay.classList.add("active");
-            document.body.style.overflow = "hidden";
-        };
-
-        const closeMenu = () => {
-            sidebar.classList.remove("active");
-            overlay.classList.remove("active");
-            document.body.style.overflow = "";
-        };
-
-        btnOpen.addEventListener("click", openMenu);
-        if (btnClose) btnClose.addEventListener("click", closeMenu);
-        overlay.addEventListener("click", closeMenu);
+    if (btnOpen && sidebar instanceof HTMLDialogElement) {
+        btnOpen.addEventListener("click", () => {
+            sidebar.showModal();
+            btnOpen.setAttribute("aria-expanded", "true");
+        });
+        btnClose?.addEventListener("click", () => sidebar.close());
+        sidebar.addEventListener("close", () => btnOpen.setAttribute("aria-expanded", "false"));
     }
 
     if (header) {
@@ -446,7 +437,7 @@
     .main-header.scrolled {
         top: 2px;
 
-        width: clamp(560px, 40vw, 780px);
+        width: min(780px, 94vw);
         max-width: 94vw;
         border-radius: var(--radius-full);
 
@@ -540,7 +531,10 @@
     .sidebar-menu {
         position: fixed;
         top: 0;
-        right: -100%;
+        inset: 0 0 0 auto;
+        margin: 0;
+        max-height: 100%;
+        border: 0;
         width: 470px;
         max-width: 90vw;
         height: 100%;
@@ -551,7 +545,7 @@
             rgba(255, 255, 255, 1) 100%
         );
         z-index: 1000;
-        transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
         padding: var(--space-32);
         display: flex;
         flex-direction: column;
@@ -559,8 +553,8 @@
         box-shadow: var(--elevation-3);
     }
 
-    .sidebar-menu.active {
-        right: 0;
+    .sidebar-menu:not([open]) {
+        display: none;
     }
 
     .sidebar-header {
@@ -842,23 +836,9 @@
         font-weight: 600;
     }
 
-    .menu-overlay {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
+    .sidebar-menu::backdrop {
         background: rgba(0, 5, 28, 0.7);
-        backdrop-filter: blur(12px);
-        z-index: 999;
-        opacity: 0;
-        visibility: hidden;
-        transition: all 0.6s ease-in-out;
-    }
-
-    .menu-overlay.active {
-        opacity: 1;
-        visibility: visible;
+        backdrop-filter: blur(8px);
     }
 
     @media (max-width: 992px) {

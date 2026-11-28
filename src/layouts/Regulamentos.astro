@@ -24,7 +24,7 @@ const {
   <section class="hero-regulamentos" style={`background-image: linear-gradient(rgba(0, 15, 118, 0.85), rgba(3, 37, 208, 0.85)), url("${heroImagem}");`}>
     <div class="container hero-content">
       <span class="badge-hero">{heroBadge}</span>
-      <h1>{heroTitulo}</h1>
+      <div class="hero-titulo">{heroTitulo}</div>
       <p>{heroTexto}</p>
     </div>
   </section>
@@ -67,7 +67,7 @@ const {
     backdrop-filter: blur(4px);
   }
 
-  .hero-regulamentos h1 {
+  .hero-titulo {
     font-size: clamp(1.6rem, 3.5vw, 2.25rem);
     font-family: var(--font-display);
     font-weight: 700;

@@ -82,71 +82,45 @@ export async function buscarTodosOsArtigos(): Promise<ArtigoWP[]> {
     const artigos: ArtigoWP[] = [];
     const porPagina = 100;
 
-    try {
-        for (let pagina = 1; pagina <= 20; pagina++) {
-            const resposta = await fetch(
-                `${WORDPRESS_API_URL}/posts?per_page=${porPagina}&page=${pagina}&_embed=true`
-            );
+    let totalPaginas = 1;
+    for (let pagina = 1; pagina <= totalPaginas; pagina++) {
+        const resposta = await fetch(
+            `${WORDPRESS_API_URL}/posts?per_page=${porPagina}&page=${pagina}&_embed=true`
+        );
 
-            if (!resposta.ok) {
-                break;
-            }
-
-            const posts = await resposta.json();
-            if (!Array.isArray(posts) || posts.length === 0) {
-                break;
-            }
-
-            artigos.push(...posts.map(converterPost));
-
-            const totalPaginas = Number(resposta.headers.get('X-WP-TotalPages') ?? '1');
-            if (pagina >= totalPaginas) {
-                break;
-            }
+        if (!resposta.ok) {
+            throw new Error(`Falha ao carregar artigos do WordPress (HTTP ${resposta.status}, página ${pagina}).`);
         }
-    } catch (erro) {
-        console.warn('[blog] não deu pra buscar os artigos do WordPress agora:', erro);
+
+        const posts = await resposta.json();
+        if (!Array.isArray(posts)) throw new Error("Resposta de artigos inválida.");
+        if (posts.length === 0) {
+            break;
+        }
+
+        artigos.push(...posts.map(converterPost));
+
+        totalPaginas = Number(resposta.headers.get('X-WP-TotalPages') ?? '1');
+        if (!Number.isSafeInteger(totalPaginas) || totalPaginas < pagina) {
+            throw new Error('Paginação de artigos inválida.');
+        }
     }
 
     return artigos;
 }
 
-export async function buscarArtigoPorSlug(slug: string): Promise<ArtigoWP | null> {
-    try {
-        const resposta = await fetch(
-            `${WORDPRESS_API_URL}/posts?slug=${encodeURIComponent(slug)}&_embed=true`
-        );
-        if (!resposta.ok) {
-            return null;
-        }
-        const posts = await resposta.json();
-        if (!Array.isArray(posts) || posts.length === 0) {
-            return null;
-        }
-        return converterPost(posts[0]);
-    } catch (erro) {
-        console.warn(`[blog] não deu pra buscar o artigo "${slug}":`, erro);
-        return null;
-    }
-}
-
 export async function buscarCategorias(): Promise<CategoriaWP[]> {
-    try {
-        const resposta = await fetch(`${WORDPRESS_API_URL}/categories?per_page=100&hide_empty=true`);
-        if (!resposta.ok) {
-            return [];
-        }
-        const categorias = await resposta.json();
-        if (!Array.isArray(categorias)) {
-            return [];
-        }
-        return categorias
-            .filter((c: any) => c.slug !== 'sem-categoria' && c.count > 0)
-            .map((c: any) => ({ id: c.id, nome: c.name, slug: c.slug, totalArtigos: c.count }));
-    } catch (erro) {
-        console.warn('[blog] não deu pra buscar as categorias do WordPress agora:', erro);
-        return [];
+    const resposta = await fetch(`${WORDPRESS_API_URL}/categories?per_page=100&hide_empty=true`);
+    if (!resposta.ok) {
+        throw new Error(`Falha ao carregar categorias do WordPress (HTTP ${resposta.status}).`);
     }
+    const categorias = await resposta.json();
+    if (!Array.isArray(categorias)) {
+        throw new Error("Resposta de categorias inválida.");
+    }
+    return categorias
+        .filter((c: any) => c.slug !== 'sem-categoria' && c.count > 0)
+        .map((c: any) => ({ id: c.id, nome: c.name, slug: c.slug, totalArtigos: c.count }));
 }
 
 export async function buscarComentarios(postId: number): Promise<ComentarioWP[]> {
